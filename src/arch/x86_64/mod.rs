@@ -1,16 +1,15 @@
+//! Linux `x86_64` syscall ABI (`syscall`).
 
+pub mod abi;
+pub mod nr;
+#[cfg(feature = "sys")]
 pub mod sys;
 
-mod syscall;
-pub use syscall::*;
-
-pub mod types;
-pub mod consts;
-
-pub mod result;
-
-pub mod funcs;
-
-
-mod abs;
-pub use abs::*;
+crate::define_syscall!(
+    instruction: "syscall",
+    syscall_number: "rax",
+    inputs: ["rdi", "rsi", "rdx", "r10", "r8", "r9"],
+    result: "rax",
+    lateout: ["rcx", "r11"],
+    options: nostack,
+);

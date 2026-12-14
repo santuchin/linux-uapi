@@ -1,4 +1,5 @@
-
-/Cargo.lock
 /target/
-/src/linux/
+/Cargo.lock
+/xtask/target/
+**/*.rs.bk
+*.out
